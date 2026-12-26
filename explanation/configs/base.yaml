@@ -1,0 +1,37 @@
+project: CTD Explanation
+wandb: false
+seed: 0
+modality: image
+
+data:
+  root: ./data
+  name: Data
+  group1: A
+  group2: B
+
+modalities:
+  image:
+    model: gpt-4o
+    prompt: PROPOSER_IMAGE_PROMPT
+    ranker: CLIPRanker
+  text:
+    model: gpt-4o
+    prompt: PROPOSER_TEXT_PROMPT
+    ranker: TextSTRanker
+  audio:
+    model: gpt-audio-1.5
+    prompt: PROPOSER_AUDIO_PROMPT
+    ranker: AudioCLAPRanker
+
+proposer:
+  class_names: {}
+  num_hypotheses: 10
+  image_detail: low
+  partition_priors: {}
+  num_samples: null
+
+ranker:
+  st_model: sentence-transformers/all-MiniLM-L6-v2
+  clip_model: ViT-bigG-14
+  clip_pretrained: laion2b_s39b_b160k
+  clap_model: laion/clap-htsat-unfused
